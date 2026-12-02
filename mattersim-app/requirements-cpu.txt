@@ -1,0 +1,33 @@
+# MatterSim Web UI Requirements - CPU Only Version
+# Optimized for servers with limited disk space
+# NOTE: Install PyTorch CPU separately FIRST, then this file
+
+# Core MatterSim
+-e ../mattersim
+
+# Web Framework
+streamlit>=1.28.0
+
+# Atomic Simulation Environment
+ase>=3.23.0
+
+# Visualization
+plotly>=5.17.0
+py3Dmol>=2.0.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Logging
+loguru>=0.7.0
+
+# File Handling
+openbabel-wheel>=3.1.1
+
+# Progress Bars
+tqdm>=4.66.0
+
+# Additional utilities
+scipy>=1.10.0
+matplotlib>=3.7.0

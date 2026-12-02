@@ -1,0 +1,10 @@
+*.pth
+*.pt
+__pycache__/
+*.egg-info/
+venv/
+.venv/
+.env
+.claude/
+mattersim-app/outputs/*
+!mattersim-app/outputs/.gitkeep

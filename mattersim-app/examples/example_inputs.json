@@ -1,0 +1,69 @@
+{
+  "examples": [
+    {
+      "name": "Water Molecule",
+      "description": "Simple water molecule H2O for testing molecular properties",
+      "file": "water.xyz",
+      "recommended_settings": {
+        "calculation_type": "Single Point",
+        "properties": ["Energy", "Forces"],
+        "device": "cpu"
+      }
+    },
+    {
+      "name": "Silicon Crystal",
+      "description": "Diamond structure silicon unit cell",
+      "file": "silicon.cif",
+      "recommended_settings": {
+        "calculation_type": "Single Point",
+        "properties": ["Energy", "Forces", "Stress"],
+        "device": "cuda"
+      }
+    },
+    {
+      "name": "Graphene Sheet",
+      "description": "4x4 supercell of graphene",
+      "file": "graphene.xyz",
+      "recommended_settings": {
+        "calculation_type": "Optimization",
+        "fmax": 0.05,
+        "max_steps": 200,
+        "optimizer": "BFGS",
+        "device": "cuda"
+      }
+    },
+    {
+      "name": "Methane Molecule",
+      "description": "CH4 molecule for testing",
+      "file": "methane.xyz",
+      "recommended_settings": {
+        "calculation_type": "Single Point",
+        "properties": ["Energy", "Forces"],
+        "device": "cpu"
+      }
+    }
+  ],
+  "bulk_structures": [
+    {
+      "name": "FCC Aluminum",
+      "element": "Al",
+      "crystal_type": "fcc",
+      "lattice_constant": 4.05,
+      "size": [2, 2, 2]
+    },
+    {
+      "name": "Diamond Silicon",
+      "element": "Si",
+      "crystal_type": "diamond",
+      "lattice_constant": 5.43,
+      "size": [2, 2, 2]
+    },
+    {
+      "name": "FCC Gold",
+      "element": "Au",
+      "crystal_type": "fcc",
+      "lattice_constant": 4.08,
+      "size": [3, 3, 3]
+    }
+  ]
+}

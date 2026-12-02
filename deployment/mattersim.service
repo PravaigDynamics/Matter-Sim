@@ -1,0 +1,52 @@
+# Systemd service file for MatterSim Web Application
+# Location: /etc/systemd/system/mattersim.service
+
+[Unit]
+Description=MatterSim Web Application - Atomistic Simulation Interface
+Documentation=https://github.com/microsoft/mattersim
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=giritharan
+Group=giritharan
+WorkingDirectory=/home/giritharan/mattersim-deployment/mattersim-app
+
+# Environment variables
+Environment="PATH=/home/giritharan/mattersim-deployment/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="PYTHONPATH=/home/giritharan/mattersim-deployment/mattersim/src:$PYTHONPATH"
+Environment="STREAMLIT_SERVER_PORT=8501"
+Environment="STREAMLIT_SERVER_ADDRESS=0.0.0.0"
+Environment="STREAMLIT_SERVER_HEADLESS=true"
+
+# Start command
+ExecStart=/home/giritharan/mattersim-deployment/venv/bin/streamlit run app.py \
+    --server.port=8501 \
+    --server.address=0.0.0.0 \
+    --server.headless=true \
+    --server.enableCORS=false \
+    --browser.gatherUsageStats=false
+
+# Restart policy
+Restart=always
+RestartSec=10
+StartLimitInterval=300
+StartLimitBurst=5
+
+# Resource limits
+LimitNOFILE=65536
+MemoryLimit=4G
+CPUQuota=200%
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mattersim
+
+[Install]
+WantedBy=multi-user.target
